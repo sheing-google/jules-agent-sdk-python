@@ -73,7 +73,7 @@ def demo_sessions(client, sources):
         prompt="Add comprehensive unit tests for the authentication module with edge cases",
         source=source.name,
         starting_branch=branch,
-        title="Unit Tests - Authentication Module"
+        title="Unit Tests - Authentication Module",
     )
 
     print(f"✅ Session created!")
@@ -232,7 +232,8 @@ def demo_advanced_features(client):
 
 def main():
     """Run the interactive demo."""
-    print("""
+    print(
+        """
 ╔══════════════════════════════════════════════════════════╗
 ║                                                          ║
 ║          JULES AGENT SDK - INTERACTIVE DEMO              ║
@@ -241,7 +242,8 @@ def main():
 ║  actual API credentials.                                 ║
 ║                                                          ║
 ╚══════════════════════════════════════════════════════════╝
-    """)
+    """
+    )
 
     with JulesClient(api_key=API_KEY) as client:
         try:
@@ -270,6 +272,7 @@ def main():
         except Exception as e:
             print(f"\n❌ Error: {e}")
             import traceback
+
             traceback.print_exc()
 
 

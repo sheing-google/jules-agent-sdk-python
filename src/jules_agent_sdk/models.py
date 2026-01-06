@@ -297,9 +297,7 @@ class Plan:
         if data.get("steps"):
             steps = [PlanStep.from_dict(s) for s in data["steps"]]
 
-        return cls(
-            id=data.get("id", ""), steps=steps, create_time=data.get("createTime", "")
-        )
+        return cls(id=data.get("id", ""), steps=steps, create_time=data.get("createTime", ""))
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to API request dictionary."""

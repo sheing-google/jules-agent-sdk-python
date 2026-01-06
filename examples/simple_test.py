@@ -28,7 +28,9 @@ def main():
                 if source.github_repo:
                     print(f"   {i}. {source.github_repo.owner}/{source.github_repo.repo}")
                     print(f"      Source ID: {source.id}")
-                    print(f"      Default branch: {source.github_repo.default_branch.display_name if source.github_repo.default_branch else 'N/A'}")
+                    print(
+                        f"      Default branch: {source.github_repo.default_branch.display_name if source.github_repo.default_branch else 'N/A'}"
+                    )
                     print()
 
             # 2. Create a session
@@ -44,7 +46,7 @@ def main():
                 prompt="Add comprehensive error handling and logging to all API endpoints",
                 source=source.name,
                 starting_branch=branch,
-                title="API Enhancement - Error Handling & Logging"
+                title="API Enhancement - Error Handling & Logging",
             )
 
             print("✅ Session created successfully!")
@@ -84,6 +86,7 @@ def main():
         except Exception as e:
             print(f"❌ Error: {e}")
             import traceback
+
             traceback.print_exc()
 
 

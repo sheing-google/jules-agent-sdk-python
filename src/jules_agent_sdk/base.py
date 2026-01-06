@@ -68,10 +68,12 @@ class BaseClient:
 
         # Create session with connection pooling
         self.session = requests.Session()
-        self.session.headers.update({
-            "X-Goog-Api-Key": self.api_key,
-            "User-Agent": "jules-agent-sdk/0.1.0 (Python)",
-        })
+        self.session.headers.update(
+            {
+                "X-Goog-Api-Key": self.api_key,
+                "User-Agent": "jules-agent-sdk/0.1.0 (Python)",
+            }
+        )
 
         # Configure connection pool
         adapter = requests.adapters.HTTPAdapter(

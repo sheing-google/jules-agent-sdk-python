@@ -31,9 +31,7 @@ class AsyncBaseClient:
     async def _get_session(self) -> aiohttp.ClientSession:
         """Get or create the aiohttp session."""
         if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession(
-                headers={"X-Goog-Api-Key": self.api_key}
-            )
+            self._session = aiohttp.ClientSession(headers={"X-Goog-Api-Key": self.api_key})
         return self._session
 
     async def _handle_error(self, response: aiohttp.ClientResponse) -> None:
@@ -94,9 +92,7 @@ class AsyncBaseClient:
         session = await self._get_session()
         url = f"{self.base_url}/{path.lstrip('/')}"
 
-        async with session.request(
-            method=method, url=url, params=params, json=json
-        ) as response:
+        async with session.request(method=method, url=url, params=params, json=json) as response:
             if not response.ok:
                 await self._handle_error(response)
 
@@ -105,9 +101,7 @@ class AsyncBaseClient:
 
             return await response.json()
 
-    async def get(
-        self, path: str, params: Optional[Dict[str, Any]] = None
-    ) -> Dict[str, Any]:
+    async def get(self, path: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Make an async GET request.
 
         Args:
