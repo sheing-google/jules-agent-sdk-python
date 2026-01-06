@@ -28,9 +28,7 @@ async def create_and_track_session(client, prompt, source):
     """Create a session and track it to completion."""
     print(f"\nCreating session: {prompt[:50]}...")
 
-    session = await client.sessions.create(
-        prompt=prompt, source=source, starting_branch="main"
-    )
+    session = await client.sessions.create(prompt=prompt, source=source, starting_branch="main")
 
     print(f"Session created: {session.id}")
 
@@ -70,12 +68,8 @@ async def main():
         # Example 2: Multiple concurrent sessions
         print("\n=== Example 2: Concurrent Sessions ===")
         tasks = [
-            create_and_track_session(
-                client, "Improve database query performance", source_id
-            ),
-            create_and_track_session(
-                client, "Add unit tests for authentication module", source_id
-            ),
+            create_and_track_session(client, "Improve database query performance", source_id),
+            create_and_track_session(client, "Add unit tests for authentication module", source_id),
             create_and_track_session(
                 client, "Update documentation with latest API changes", source_id
             ),
